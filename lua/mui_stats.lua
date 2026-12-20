@@ -18,6 +18,16 @@ function MUIStats:init()
 	local muiFont = ArmStatic.font_index(self._muiFont);
 	self._mui_cor = ArmStatic.correction_index(self._muiFont);
 	self._hud_panel = hud.panel;
+	self._no_return_timer = self._hud_panel:text({
+		name = "no_return_timer",
+		font = muiFont,
+		color = Color.red,
+		text = "00:00",
+		align = "center",
+		visible = false
+	});
+	self._center_no_return = self._muiCenterNoReturn or false
+
 	local panel = hud.panel:panel({
 		name = "stats_panel",
 		visible = false
@@ -43,6 +53,7 @@ function MUIStats:init()
 	self._assault_mode = "normal";
 	self._last_time = 0;
 	self._last_host = 0;
+	self._last_no_return_time = 0;
 	self._is_crimespree = self._muiCrimeSpree and managers.crime_spree:is_active() or false;
 
 	local top_panel = panel:panel({
@@ -481,6 +492,7 @@ function MUIStats.load_options(force_load)
 	MUIStats._muiAccuracy = data.mui_stats_accuracy == true;
 	MUIStats._muiKills = data.mui_stats_kills == true;
 	MUIStats._muiSkulls = data.mui_stats_skull_text == true;
+	MUIStats._muiCenterNoReturn = data.mui_stats_center_no_return == true;
 	MUIStats._options = true;
 end
 
@@ -514,6 +526,7 @@ function MUIStats:resize()
 	local wave = self._wave_panel;
 	local obj = self._objectives_panel;
 	local loot = self._loot_panel;
+	local no_return_timer = self._no_return_timer;
 
 	-- top
 	Figure(top):shape(width, s33);
@@ -531,6 +544,7 @@ function MUIStats:resize()
 	self:resize_loot();
 
 	Figure(panel):view(alpha):adapt(loot):align(hPos, vPos, hMargin, vMargin);
+	Figure(no_return_timer):shape(self._hud_panel:w(), s33/0.7):align(2, 1, 0, 10);
 	self._real_x, self._real_y = panel:position();
 end
 
@@ -891,16 +905,32 @@ function MUIStats:set_control_info(data)
 end
 
 function MUIStats:set_time(time)
-	time = floor(time);
-	if time == self._last_time then return; end
-	self._last_time = time;
-	self._heist_time:set_text( ArmStatic.format_time(time) );
+    time = floor(time);
+    if time == self._last_time then return; end
+    self._last_time = time;
+    self._heist_time:set_text(ArmStatic.format_time(time));
+end
+
+function MUIStats:set_no_return_time(time)
+    time = floor(time);
+    if time == self._last_no_return_time then return; end
+    self._last_no_return_time = time;
+
+    local formatted_time = ArmStatic.format_time(time);
+
+    if self._center_no_return then
+        self._no_return_timer:set_text(formatted_time);
+    else
+        self._heist_time:set_text(formatted_time);
+    end
 end
 
 function MUIStats:set_no_return(state)
-	if self._no_return == state then return; end
-	self._no_return = state;
-	fade_c(self._heist_time, state and Color.red or Color.white, 1);
+    if self._no_return == state then return; end
+    self._no_return = state;
+
+    fade_c(self._heist_time, state and not self._center_no_return and Color.red or Color.white, 1);
+    self._no_return_timer:set_visible(self._center_no_return and state);
 end
 
 function MUIStats:no_return()
@@ -960,4 +990,5 @@ end
 
 function MUIStats:reset()
 	self._last_time = 0;
+	self._last_no_return_time = 0;
 end

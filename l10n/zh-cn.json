@@ -284,5 +284,7 @@
 	"mui_custom_textures_title" : "Custom Hud textures",
 	"mui_custom_textures_desc" : "Enable the custom MUI textures for the hud.\n[REQUIRES MAP RELOAD]",
 	"mui_colored_health_text_title" : "Colored Player Health",
-	"mui_colored_health_text_desc" : "Colors the player health circles according to their peer color."
+	"mui_colored_health_text_desc" : "Colors the player health circles according to their peer color.",
+	"mui_stats_center_no_return_title" : "Always display point of no return timer",
+	"mui_stats_center_no_return_desc" : "Displays point of no return timer in the center of the screen.\n[REQUIRES MAP RELOAD]"
 }

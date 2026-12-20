@@ -104,6 +104,8 @@
 	"mui_stats_kills_desc" : "Displays total kills in the stat display.",
 	"mui_stats_skull_text_title" : "Show Difficulty Skulls",
 	"mui_stats_skull_text_desc" : "Displays difficulty skulls beside the difficulty name.\n[REQUIRES MAP RELOAD]",
+	"mui_stats_center_no_return_title" : "Always display point of no return timer",
+	"mui_stats_center_no_return_desc" : "Displays point of no return timer in the center of the screen.\n[REQUIRES MAP RELOAD]",
 
 	
 	"mui_keybind_options_title" : "Keybinds",

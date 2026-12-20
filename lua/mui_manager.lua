@@ -652,7 +652,7 @@ if pdoclass("MUIStats", "lua/mui_stats.lua") and pdoclass("AnimatedList", "lua/a
 	end
 
 	function HUDManager:feed_heist_time(time)
-		if self._hud_statsscreen:no_return() then return; end
+	--	if self._hud_statsscreen:no_return() then return; end
 		self._hud_statsscreen:set_time(time);
 	end
 	function HUDManager:modify_heist_time(time)
@@ -670,7 +670,8 @@ if pdoclass("MUIStats", "lua/mui_stats.lua") and pdoclass("AnimatedList", "lua/a
 		self._hud_statsscreen:set_objective_amount(data);
 	end
 	function HUDManager:feed_point_of_no_return_timer(time, is_inside)
-		self._hud_statsscreen:set_time(time);
+	--	self._hud_statsscreen:set_time(time);
+		self._hud_statsscreen:set_no_return_time(time);
 	end
 	function HUDManager:show_point_of_no_return_timer()
 		self._hud_statsscreen:set_no_return(true);
